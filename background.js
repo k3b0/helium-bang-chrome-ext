@@ -85,7 +85,23 @@ async function fetchAndCacheBangs() {
       throw new Error(`HTTP error: ${response.status}`);
     }
     
-    const bangsData = await response.json();
+    // The file has JS comments and trailing commas, so we need to clean it
+    let text = await response.text();
+    
+    // Remove single-line comments (// ...)
+    text = text.replace(/^\s*\/\/.*$/gm, '');
+    
+    // Find the start of the JSON array
+    const jsonStart = text.indexOf('[');
+    if (jsonStart === -1) {
+      throw new Error('Could not find JSON array in response');
+    }
+    text = text.slice(jsonStart);
+    
+    // Remove trailing commas (valid in JS, invalid in JSON)
+    text = text.replace(/,(\s*[\]}])/g, '$1');
+    
+    const bangsData = JSON.parse(text);
     
     await chrome.storage.local.set({
       bangsCache: bangsData,
