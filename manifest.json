@@ -1,6 +1,6 @@
 {
-  "name": "Helium Bangs Detector",
-  "version": "1.0.0",
+  "name": "!detect",
+  "version": "1.1.0",
   "description": "Shows available Helium bang shortcuts for the current website",
   "manifest_version": 3,
   "permissions": [

@@ -1,4 +1,4 @@
-# Helium Bangs Extension
+# !detect
 
 A Chrome extension that shows available [Helium](https://helium.computer) bang shortcuts for the current website.
 
@@ -56,5 +56,7 @@ MIT License - see [LICENSE](LICENSE) file.
 
 ## Author
 
-Created by [k3b0](https://github.com/k3b0)
+Built by [k3b0](https://github.com/k3b0)
+
+☕ [Buy me a coffee](https://buymeacoffee.com/k3b0)
 
